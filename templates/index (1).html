@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DestinasiKu - Wisata Aceh</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    background: #F5F4FC;
+    color: #1E1B3A;
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 6%;
+    background: #EDEBFB;
+    position: sticky; top: 0; z-index: 10;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-pin { font-size: 30px; }
+.logo b { display: block; font-size: 20px; color: #2A2468; line-height: 1.1; }
+.logo small { font-size: 12px; color: #4A4580; }
+.nav-menu { display: flex; gap: 8px; }
+.nav-menu a {
+    padding: 8px 20px; border-radius: 30px;
+    font-weight: 500; color: #1E1B3A;
+}
+.nav-menu a:hover { background: #DCD8F7; }
+.nav-menu a.aktif { background: #4B3FC4; color: #fff; }
+
+/* ===== HERO ===== */
+.hero {
+    position: relative;
+    min-height: 400px;
+    padding: 50px 6%;
+    display: flex; align-items: center;
+    color: #fff;
+    background:
+        linear-gradient(90deg, rgba(62, 48, 170, .95) 0%, rgba(90, 75, 210, .75) 40%, rgba(90, 75, 210, 0) 75%),
+        linear-gradient(180deg, #9FB8F2 0%, #C9D7F7 35%, #6FA0B8 55%, #3E7A5A 75%, #2E5E3E 100%);
+    overflow: hidden;
+}
+/* gunung dekorasi */
+.hero::before {
+    content: ""; position: absolute; right: 8%; bottom: 25%;
+    width: 0; height: 0;
+    border-left: 260px solid transparent;
+    border-right: 260px solid transparent;
+    border-bottom: 210px solid #3F5D8C;
+    opacity: .85;
+}
+.hero::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%;
+    background: linear-gradient(180deg, #4F8EA8, #2F6E8A);
+    opacity: .6;
+}
+.hero-teks { position: relative; z-index: 2; max-width: 600px; }
+.hero-kecil { letter-spacing: 5px; font-size: 14px; opacity: .9; }
+.hero h1 { font-size: 54px; line-height: 1.1; margin: 10px 0 16px; }
+.hero h1 span {
+    font-family: "Great Vibes", cursive;
+    font-weight: 400; font-size: 72px; color: #D9D3FF;
+}
+.hero-teks > p { max-width: 460px; margin-bottom: 24px; }
+
+.hero-cari {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; border-radius: 40px;
+    padding: 6px 6px 6px 20px; max-width: 560px;
+}
+.hero-cari input[type="text"] {
+    flex: 1; border: none; outline: none; font-size: 15px;
+    font-family: inherit; padding: 8px 0;
+}
+.hero-label {
+    position: absolute; right: 3%; bottom: 30px; z-index: 2;
+    background: rgba(20, 20, 40, .75); padding: 10px 18px; border-radius: 10px;
+    font-size: 15px;
+}
+.hero-label b { margin-right: 4px; }
+.hero-label small { display: block; font-size: 12px; opacity: .85; }
+
+/* ===== TOMBOL ===== */
+button, .btn {
+    display: inline-block;
+    background: #4B3FC4; color: #fff;
+    border: none; border-radius: 30px;
+    padding: 10px 24px; font-size: 15px; font-weight: 600;
+    font-family: inherit; cursor: pointer;
+}
+button:hover, .btn:hover { background: #3A2FA6; }
+.btn-garis {
+    display: inline-block; padding: 9px 24px; border-radius: 30px;
+    border: 2px solid #4B3FC4; color: #4B3FC4; font-weight: 600;
+}
+.btn-garis:hover { background: #EDEBFB; }
+.btn-putih {
+    display: inline-block; background: #fff; color: #2A2468;
+    padding: 8px 20px; border-radius: 30px; font-weight: 600; font-size: 14px;
+}
+
+/* ===== ISI ===== */
+.isi { padding: 30px 6% 50px; }
+.isi-halaman { min-height: 65vh; }
+section { margin-bottom: 36px; }
+
+.judul-bagian h2 {
+    font-size: 22px; color: #1E1B3A;
+    border-left: 5px solid #4B3FC4; padding-left: 12px;
+    margin-bottom: 16px;
+}
+
+.alert {
+    background: #FDE8EC; color: #A3162F;
+    border-left: 5px solid #A3162F;
+    padding: 12px 18px; border-radius: 10px;
+    font-weight: 600; margin-bottom: 20px;
+}
+
+/* ===== POPULER ===== */
+.populer { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.kartu-populer button {
+    width: 100%; height: 160px; border-radius: 14px;
+    padding: 14px; text-align: left; position: relative;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    box-shadow: 0 6px 16px rgba(40, 30, 120, .15);
+    transition: transform .2s;
+}
+.kartu-populer button:hover { transform: translateY(-4px); }
+.kartu-populer .nama { font-size: 14px; font-weight: 600; }
+.kartu-populer .daerah { font-size: 13px; font-weight: 400; opacity: .9; }
+.kartu-populer .panah {
+    position: absolute; right: 12px; bottom: 14px;
+    background: #fff; color: #2A2468; width: 28px; height: 28px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+.biru button  { background: linear-gradient(160deg, #6FC3E8, #1F7FA8 60%, #14506A); }
+.emas button  { background: linear-gradient(160deg, #F2C66D, #B07A2A 60%, #5E3E12); }
+.abu button   { background: linear-gradient(160deg, #A9B3C9, #5A6680 60%, #2E3548); }
+.toska button { background: linear-gradient(160deg, #8EE3D6, #22A39A 60%, #11605A); }
+.hijau button { background: linear-gradient(160deg, #9AD98A, #3F8F4A 60%, #1F4D27); }
+
+/* ===== KATEGORI ===== */
+.baris-kategori { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: end; }
+.kategori { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.kartu-kategori {
+    width: 100%; height: 110px;
+    background: #fff; color: #1E1B3A; font-weight: 500; font-size: 14px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(40, 30, 120, .08);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.kartu-kategori:hover { background: #EDEBFB; }
+.kartu-kategori .ikon { font-size: 34px; }
+
+.banner {
+    position: relative; height: 130px;
+    background: linear-gradient(120deg, #5B4BD6, #9D8FF0);
+    color: #fff; border-radius: 16px; padding: 18px 24px; overflow: hidden;
+}
+.banner h3 { font-size: 20px; }
+.banner p { font-size: 13px; margin-bottom: 8px; max-width: 70%; }
+.banner-ikon { position: absolute; right: 24px; top: 16px; font-size: 54px; opacity: .9; }
+
+/* ===== KOTAK (menu, form, hasil) ===== */
+.kotak {
+    background: #fff; border-radius: 16px; padding: 26px;
+    box-shadow: 0 4px 16px rgba(40, 30, 120, .08);
+}
+.daftar-menu { list-style: none; margin-bottom: 20px; }
+.daftar-menu li {
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 6px; border-bottom: 1px solid #ECEAF7;
+}
+.daftar-menu li span {
+    background: #4B3FC4; color: #fff;
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-weight: 600;
+}
+
+label { display: block; font-weight: 600; margin: 12px 0 6px; }
+input[type="text"], select {
+    font-size: 15px; font-family: inherit;
+    padding: 10px 14px; border: 1px solid #C9C4EC; border-radius: 10px;
+}
+.form-pilih input { width: 160px; margin-right: 8px; }
+.form-cari input, .form-cari select { width: 100%; max-width: 450px; }
+.tombol { margin-top: 20px; display: flex; gap: 10px; }
+
+/* ===== HASIL ===== */
+.keterangan { color: #5A5680; margin-bottom: 16px; }
+.statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+.statistik div { background: #EDEBFB; border-radius: 12px; padding: 14px; text-align: center; }
+.statistik b { display: block; font-size: 24px; color: #4B3FC4; }
+.statistik span { font-size: 13px; color: #5A5680; }
+
+.tabel-wrap { overflow: auto; max-height: 500px; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+th {
+    background: #4B3FC4; color: #fff; text-align: left;
+    position: sticky; top: 0;
+}
+th, td { padding: 9px 12px; border-bottom: 1px solid #ECEAF7; }
+tr:nth-child(even) td { background: #F7F6FD; }
+
+.konfirmasi { margin-top: 24px; padding-top: 18px; border-top: 2px dashed #DCD8F7; }
+.konfirmasi h3 { margin-bottom: 10px; color: #2A2468; }
+.konfirmasi .btn { margin-right: 8px; }
+
+.selesai { text-align: center; padding: 50px 26px; }
+.selesai-ikon { font-size: 50px; }
+.selesai p { margin: 10px 0 20px; color: #5A5680; }
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #1F1B4D; color: #fff;
+    padding: 24px 6%;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.footer .logo b { color: #fff; }
+.footer .logo small { color: #C9C4EC; }
+.footer p { font-size: 13px; color: #C9C4EC; }
+
+/* ===== HP ===== */
+@media (max-width: 900px) {
+    .populer { grid-template-columns: repeat(2, 1fr); }
+    .baris-kategori { grid-template-columns: 1fr; }
+    .nav-menu { display: none; }
+    .hero h1 { font-size: 38px; }
+    .hero h1 span { font-size: 50px; }
+    .statistik { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="#" class="logo" onclick="tampilMenu(); return false;">
+        <span class="logo-pin">📍</span>
+        <span><b>DestinasiKu</b><small>Jelajahi Keindahan Aceh</small></span>
+    </a>
+    <div class="nav-menu">
+        <a href="#" class="aktif" onclick="tampilMenu(); return false;">Beranda</a>
+        <a href="#" onclick="lompat('populer'); return false;">Destinasi</a>
+        <a href="#" onclick="lompat('kategori'); return false;">Kategori</a>
+        <a href="#" onclick="lompat('menu'); return false;">Menu Pencarian</a>
+    </div>
+</nav>
+
+<div id="app"></div>
+
+<footer class="footer">
+    <a href="#" class="logo" onclick="tampilMenu(); return false;">
+        <span class="logo-pin">📍</span>
+        <span><b>DestinasiKu</b><small>Jelajahi Keindahan Aceh</small></span>
+    </a>
+    <p>© 2026 DestinasiKu · Pencarian Destinasi Wisata Aceh dengan Linear Search</p>
+</footer>
+
+<script>
+// ===== DATA (143 destinasi dari tabel destinasi_wisata) =====
+const DATA = [{"id_destinasi": 1, "nama_destinasi": "Pantai Ujong Serangga, Pesona Sunset yang Menenangkan", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Barat Daya", "lokasi": "Desa Padang Baru, Kec. Susoh, Kab. Aceh Barat Daya"}, {"id_destinasi": 2, "nama_destinasi": "Air Terjun Babah Suak, Surga Tersembunyi di Tengah Hutan", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Barat Daya", "lokasi": "Kawasan Perbukitan Babah Suak, Kab. Aceh Barat Daya"}, {"id_destinasi": 3, "nama_destinasi": "Pantai Lhok Pawoh, Ikon Wisata Bahari Abdy", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Barat Daya", "lokasi": "Desa Lhok Pawoh, Kec. Manggeng, Kab. Aceh Barat Daya"}, {"id_destinasi": 4, "nama_destinasi": "Pulau Gosong, Eksotisme Pasir Timbul di Tengah Laut", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Barat Daya", "lokasi": "Desa Sangkalan, Kec. Susoh, Kab. Aceh Barat Daya"}, {"id_destinasi": 5, "nama_destinasi": "Gunung Kila, Destinasi Pendakian yang Menantang", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Barat Daya", "lokasi": "Desa Kuta Tinggi, Kec. Blangpidie, Kab. Aceh Barat Daya"}, {"id_destinasi": 6, "nama_destinasi": "Air Terjun Kolam Biru Rerebe", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Gayo Lues", "lokasi": "Desa Rerebe, Kec. Tripe Jaya, Kab. Gayo Lues"}, {"id_destinasi": 7, "nama_destinasi": "Bukit Cinta", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Gayo Lues", "lokasi": "Desa Penggalangan, Kec. Blangkejeren, Kab. Gayo Lues"}, {"id_destinasi": 8, "nama_destinasi": "Taman Nasional Gunung Leuser", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Gayo Lues", "lokasi": "Jalur Pendakian Kedah, Kec. Blangjerango, Kab. Gayo Lues"}, {"id_destinasi": 9, "nama_destinasi": "Wisata Kuala Paret", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tamiang", "lokasi": "Kampung Kaloy, Kec. Tamiang Hulu, Kab. Aceh Tamiang"}, {"id_destinasi": 10, "nama_destinasi": "Wisata Pemandian Sungai Gunung Pandan", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tamiang", "lokasi": "Kampung Selamat, Kec. Tenggulun, Kab. Aceh Tamiang"}, {"id_destinasi": 11, "nama_destinasi": "Pemandian Air Panas Kaloy", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tamiang", "lokasi": "Kampung Kaloy, Kec. Tamiang Hulu, Kab. Aceh Tamiang"}, {"id_destinasi": 12, "nama_destinasi": "Air Terjun Sangkapane", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tamiang", "lokasi": "Kampung Pengidam / Bengkelang, Kec. Bandar Pusaka, Kab. Aceh Tamiang"}, {"id_destinasi": 13, "nama_destinasi": "Air Terjun Seribu", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tamiang", "lokasi": "Kampung Rongoh, Kec. Tamiang Hulu, Kab. Aceh Tamiang"}, {"id_destinasi": 14, "nama_destinasi": "Air Terjun Gunung Pandan", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tamiang", "lokasi": "Dusun Pandan, Kampung Selamat, Kec. Tenggulun, Kab. Aceh Tamiang"}, {"id_destinasi": 15, "nama_destinasi": "Air Terjun Tamsar 27", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tamiang", "lokasi": "Kampung Bengkelang, Kec. Bandar Pusaka, Kab. Aceh Tamiang"}, {"id_destinasi": 16, "nama_destinasi": "Wisata Pendidikan Mangrove Ujung Tamiang", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tamiang", "lokasi": "Desa Pusung Kapal, Kec. Seruway, Kab. Aceh Tamiang"}, {"id_destinasi": 17, "nama_destinasi": "Pantai Nagan Permai", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Nagan Raya", "lokasi": "Desa Gampong Lhok & Suak Puntong, Kec. Kuala Pesisir, Kab. Nagan Raya"}, {"id_destinasi": 18, "nama_destinasi": "Pantai Seunagan", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Nagan Raya", "lokasi": "Desa Kuala Trang / Kubang Gajah, Kec. Kuala Pesisir, Kab. Nagan Raya"}, {"id_destinasi": 19, "nama_destinasi": "Pantai Kuala Tripa", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Nagan Raya", "lokasi": "Kec. Tripa Makmur, Kab. Nagan Raya"}, {"id_destinasi": 20, "nama_destinasi": "Danau Laot Tadu", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Nagan Raya", "lokasi": "Gampong Krueng Itam / Alue Gajah, Kec. Tadu Raya, Kab. Nagan Raya"}, {"id_destinasi": 21, "nama_destinasi": "Pulau Keluang", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Jaya", "lokasi": "Kec. Jaya, Kab. Aceh Jaya"}, {"id_destinasi": 22, "nama_destinasi": "Pulau Tsunami", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Jaya", "lokasi": "Kawasan Gle Jong, Kec. Jaya, Kab. Aceh Jaya"}, {"id_destinasi": 23, "nama_destinasi": "Pantai Kuala Merisi", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Jaya", "lokasi": "Desa Dayah Baro / Ketapang, Kec. Krueng Sabee, Kab. Aceh Jaya"}, {"id_destinasi": 24, "nama_destinasi": "Puncak Gunung Geurutee", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Jaya", "lokasi": "Jl. Banda Aceh–Meulaboh, Meudheun, Kec. Jaya, Kab. Aceh Jaya"}, {"id_destinasi": 25, "nama_destinasi": "Puncak Lageun", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Jaya", "lokasi": "Desa Lhok Geulumpang, Kec. Setia Bakti, Kab. Aceh Jaya"}, {"id_destinasi": 26, "nama_destinasi": "Pemandian Air Panas Wih Pesam", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Bener Meriah", "lokasi": "Simpang Balik, Kec. Wih Pesam, Kab. Bener Meriah"}, {"id_destinasi": 27, "nama_destinasi": "Pemandian Air Panas Bandar Lampahan", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Bener Meriah", "lokasi": "Kampung Bandar Lampahan, Kec. Timang Gajah, Kab. Bener Meriah"}, {"id_destinasi": 28, "nama_destinasi": "Lut Kucak", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Bener Meriah", "lokasi": "Kampung Lut Kucak, Kec. Wih Pesam, Kab. Bener Meriah"}, {"id_destinasi": 29, "nama_destinasi": "Air Terjun Reje Ilang", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Bener Meriah", "lokasi": "Desa Meriah Jaya, Kec. Gajah Putih, Kab. Bener Meriah"}, {"id_destinasi": 30, "nama_destinasi": "Arung Jeram Samar Kilang", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Bener Meriah", "lokasi": "Kawasan Samar Kilang, Kec. Syiah Utama, Kab. Bener Meriah"}, {"id_destinasi": 31, "nama_destinasi": "Air Terjun 7 Bidadari", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Bener Meriah", "lokasi": "Hutan Syiah Utama Selatan, Kec. Syiah Utama, Kab. Bener Meriah"}, {"id_destinasi": 32, "nama_destinasi": "Pentago Garden", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Bener Meriah", "lokasi": "Desa Blang Tampu, Kec. Bukit, Kab. Bener Meriah"}, {"id_destinasi": 33, "nama_destinasi": "Umah Pitu Ruang Bale Atu", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Bener Meriah", "lokasi": "Kampung Bale Atu, Kec. Bukit, Kab. Bener Meriah"}, {"id_destinasi": 34, "nama_destinasi": "Wisata Taman Kota.", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Pidie Jaya", "lokasi": "Komplek Perkantoran Cot Trieng, Kec. Meureudu, Kab. Pidie Jaya"}, {"id_destinasi": 35, "nama_destinasi": "PANTAI KIRAN", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Pidie Jaya", "lokasi": "Kec. Jangka Buya, Kab. Pidie Jaya"}, {"id_destinasi": 36, "nama_destinasi": "Museum Tsunami Banda Aceh", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Kota Banda Aceh", "lokasi": "Jl. Sultan Iskandar Muda No. 3, Sukaramai, Kec. Baiturrahman, Kota Banda Aceh"}, {"id_destinasi": 37, "nama_destinasi": "Masjid Raya Baiturrahman Banda Aceh", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Kota Banda Aceh", "lokasi": "Jl. Moh. Jam No. 1, Kp. Baru, Kec. Baiturrahman, Kota Banda Aceh"}, {"id_destinasi": 38, "nama_destinasi": "Museum Negeri Aceh", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Kota Banda Aceh", "lokasi": "Jl. Sultan Mahmudsyah No. 10, Peuniti, Kec. Baiturrahman, Kota Banda Aceh"}, {"id_destinasi": 39, "nama_destinasi": "Taman Putroe Phang di Aceh", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Kota Banda Aceh", "lokasi": "Jl. Teuku Umar, Sukaramai, Kec. Baiturrahman, Kota Banda Aceh"}, {"id_destinasi": 40, "nama_destinasi": "Pantai Iboih", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Sabang", "lokasi": "Gampong Iboih, Kec. Sukamakmue, Kota Sabang"}, {"id_destinasi": 41, "nama_destinasi": "Pulau Rubiah", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Sabang", "lokasi": "Perairan Barat Laut Pulau Weh (Seberang Pantai Iboih), Kec. Sukamakmue, Kota Sabang"}, {"id_destinasi": 42, "nama_destinasi": "Pantai Anoi Itam", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Sabang", "lokasi": "Gampong Anoi Itam (Kec. Sukajaya), Kota Sabang"}, {"id_destinasi": 43, "nama_destinasi": "Gua Sarang", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Sabang", "lokasi": "Gampong Iboih, Kec. Sukamakmue, Kota Sabang"}, {"id_destinasi": 44, "nama_destinasi": "Pantai Ujung Kareung", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Sabang", "lokasi": "Gampong Ujong Kareung, Kec. Sukajaya, Kota Sabang"}, {"id_destinasi": 45, "nama_destinasi": "Air Terjun Pria Laot", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Sabang", "lokasi": "Gampong Batee Shok, Kec. Sukamakmue, Kota Sabang"}, {"id_destinasi": 46, "nama_destinasi": "Danau Aneuk Laot", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Sabang", "lokasi": "Gampong Aneuk Laot, Kec. Sukajaya, Kota Sabang"}, {"id_destinasi": 47, "nama_destinasi": "Pantai Sumur Tiga", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Sabang", "lokasi": "Gampong Ie Meulee, Kec. Sukajaya, Kota Sabang"}, {"id_destinasi": 48, "nama_destinasi": "Hutan Mangrove Kuala Langsa", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Langsa", "lokasi": "Gampong Kuala Langsa, Kec. Langsa Barat, Kota Langsa"}, {"id_destinasi": 49, "nama_destinasi": "Taman Bambu Runcing", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Kota Langsa", "lokasi": "Gampong Jawa, Kec. Langsa Kota, Kota Langsa"}, {"id_destinasi": 50, "nama_destinasi": "Pantai Ujong Blang", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Lhokseumawe", "lokasi": "Gampong Ujong Blang, Kec. Banda Sakti, Kota Lhokseumawe"}, {"id_destinasi": 51, "nama_destinasi": "Waduk Jeulikat", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Lhokseumawe", "lokasi": "Gampong Jeulikat, Kec. Blang Mangat, Kota Lhokseumawe"}, {"id_destinasi": 52, "nama_destinasi": "Taman Goa Jepang", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Lhokseumawe", "lokasi": "Gampong Blang Panyang, Kec. Muara Satu, Kota Lhokseumawe"}, {"id_destinasi": 53, "nama_destinasi": "Waduk Reservoir", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Lhokseumawe", "lokasi": "Gampong Pusong, Kec. Banda Sakti, Kota Lhokseumawe"}, {"id_destinasi": 54, "nama_destinasi": "Air Terjun Kedabuhan", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Subulussalam", "lokasi": "Jl. Subulussalam–Sidikalang, Desa Jontor, Kec. Penanggalan, Kota Subulussalam"}, {"id_destinasi": 55, "nama_destinasi": "Air Terjun Silangit-Langit", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Subulussalam", "lokasi": "Kampong Singgersing, Kec. Sultan Daulat, Kota Subulussalam"}, {"id_destinasi": 56, "nama_destinasi": "Air Terjun SKPC", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Subulussalam", "lokasi": "Desa Penuntungan / Lae Bersih, Kec. Penanggalan, Kota Subulussalam"}, {"id_destinasi": 57, "nama_destinasi": "Sungai Lae Kombih", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Subulussalam", "lokasi": "Kawasan TAHURA Lae Kombih, Kec. Penanggalan, Kota Subulussalam"}, {"id_destinasi": 58, "nama_destinasi": "Jembatan Lae Kombih", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Kota Subulussalam", "lokasi": "Desa Dasan Raja, Kec. Penanggalan, Kota Subulussalam"}, {"id_destinasi": 59, "nama_destinasi": "Lae Soraya", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Kota Subulussalam", "lokasi": "Kampong Pasir Belo, Kec. Sultan Daulat, Kota Subulussalam"}, {"id_destinasi": 60, "nama_destinasi": "Pantai Lasikin", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Simeulue", "lokasi": "Desa Lasikin, Kec. Teupah Tengah, Kab. Simeulue"}, {"id_destinasi": 61, "nama_destinasi": "Pantai Along", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Simeulue", "lokasi": "Desa Along (Along Jaya), Kec. Salang, Kab. Simeulue"}, {"id_destinasi": 62, "nama_destinasi": "Pantai Naibos", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Simeulue", "lokasi": "Desa Naibos, Kec. Teupah Barat, Kab. Simeulue"}, {"id_destinasi": 63, "nama_destinasi": "Pemakaman Tgk. Khailullah", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Simeulue", "lokasi": "Desa Kampung Aie, Kec. Simeulue Tengah, Kab. Simeulue"}, {"id_destinasi": 64, "nama_destinasi": "Pulau Simanaha", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Simeulue", "lokasi": "Kec. Simeulue Timur, Kab. Simeulue"}, {"id_destinasi": 65, "nama_destinasi": "Pulau Mincau", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Simeulue", "lokasi": "Kec. Teupah Barat, Kab. Simeulue"}, {"id_destinasi": 66, "nama_destinasi": "Wisata Bumdes Pasi Bakelok", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Singkil", "lokasi": "Desa Teluk Nibung, Kec. Pulau Banyak, Kab. Aceh Singkil"}, {"id_destinasi": 67, "nama_destinasi": "Ujung Batu", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Singkil", "lokasi": "Desa Teluk Nibung, Kec. Pulau Banyak, Kab. Aceh Singkil"}, {"id_destinasi": 68, "nama_destinasi": "Jembatan Balai Bung", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Singkil", "lokasi": "Penghubung Pulau Balai – Pulau Teluk Nibung, Kec. Pulau Banyak, Kab. Aceh Singkil"}, {"id_destinasi": 69, "nama_destinasi": "Kolam Renang Pulo Madura", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Singkil", "lokasi": "Desa Tunas Harapan, Kec. Gunung Meriah, Kab. Aceh Singkil"}, {"id_destinasi": 70, "nama_destinasi": "DANAU BUNGARA", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Singkil", "lokasi": "Desa Danau Bungara, Kecamatan Kota Baharu, Kabupaten Aceh Singkil"}, {"id_destinasi": 71, "nama_destinasi": "PULAU PALAMBAK", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Singkil", "lokasi": "Kec. Pulau Banyak, Kab. Aceh Singkil"}, {"id_destinasi": 72, "nama_destinasi": "Pantai Batee Puteh", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Selatan", "lokasi": "Gampong Lhok Aman, Kec. Meukek, Kab. Aceh Selatan"}, {"id_destinasi": 73, "nama_destinasi": "Pantai Lhok Nibong", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Selatan", "lokasi": "Gampong Labuhan Tarok, Kec. Meukek, Kab. Aceh Selatan"}, {"id_destinasi": 74, "nama_destinasi": "Sungai Jambo Papeun", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Selatan", "lokasi": "Gampong Jambo Papeun, Kec. Meukek, Kab. Aceh Selatan"}, {"id_destinasi": 75, "nama_destinasi": "Dermaga Tradisional Tapaktuan", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Selatan", "lokasi": "Kec. Tapaktuan, Kab. Aceh Selatan"}, {"id_destinasi": 76, "nama_destinasi": "Waterboom Anugerah", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Selatan", "lokasi": "Gampong Ladang Rimba, Kec. Trumon Tengah, Kab. Aceh Selatan"}, {"id_destinasi": 77, "nama_destinasi": "Makam Tuan Tapa", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Selatan", "lokasi": "Kel. Padang, Kec. Tapaktuan, Kab. Aceh Selatan"}, {"id_destinasi": 78, "nama_destinasi": "Pantai Sawang Biduk Buruak", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Selatan", "lokasi": "Kawasan Padang Bakau, Desa Sawang Indah, Kec. Labuhanhaji, Kab. Aceh Selatan"}, {"id_destinasi": 79, "nama_destinasi": "Pantai Cemara Ujung Batee", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Selatan", "lokasi": "Kec. Pasie Raja, Kab. Aceh Selatan"}, {"id_destinasi": 80, "nama_destinasi": "Ruang Terbuka Hijau Taman Pala Indah", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Selatan", "lokasi": "Gampong Pasar, Kec. Tapaktuan, Kab. Aceh Selatan"}, {"id_destinasi": 81, "nama_destinasi": "Air Terjun Tangga Seribu", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Selatan", "lokasi": "Kec. Trumon Tengah, Kab. Aceh Selatan"}, {"id_destinasi": 82, "nama_destinasi": "Air terjun ketambe", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tenggara", "lokasi": "Jl. Kutacane–Blangkejeren Km 32, Desa Ketambe, Kec. Ketambe, Kab. Aceh Tenggara"}, {"id_destinasi": 83, "nama_destinasi": "Jeram alas", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tenggara", "lokasi": "Desa Lawe Mengkudu, Kec. Ketambe, Kab. Aceh Tenggara"}, {"id_destinasi": 84, "nama_destinasi": "Pantai Kuala Peudawa", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Timur", "lokasi": "Kec. Peudawa, Kab. Aceh Timur"}, {"id_destinasi": 85, "nama_destinasi": "Air Terjun Seulureu", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Timur", "lokasi": "Jl. Peunaron, Gampong Tampak, Kec. Peunaron, Kab. Aceh Timur"}, {"id_destinasi": 86, "nama_destinasi": "kuala panggoh", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Timur", "lokasi": "Desa Alur Duren, Kec. Serbajadi, Kab. Aceh Timur"}, {"id_destinasi": 87, "nama_destinasi": "waduk pemkab aceh timur", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Timur", "lokasi": "Kompleks Pusat Pemerintahan Kab. Aceh Timur, Kec. Idi Rayeuk, Kab. Aceh Timur"}, {"id_destinasi": 88, "nama_destinasi": "Makam Sultan Alaidin Syah Sayed Maulana Abdul Aziz Syah", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Timur", "lokasi": "Gampong Mon Geudong Kec. Peureulak Barat, Kab. Aceh Timur"}, {"id_destinasi": 89, "nama_destinasi": "Masjid Ba`alawi", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Timur", "lokasi": "Gampong Pucok Alue Dua, Kec. Simpang Ulim, Kab. Aceh Timur"}, {"id_destinasi": 90, "nama_destinasi": "Kubu Aneuk 3 Alue Bu", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Timur", "lokasi": "Jl. Lintas Sumatera, Gampong Paya Gajah, Kec. Peureulak Barat, Kab. Aceh Timur"}, {"id_destinasi": 91, "nama_destinasi": "vihara murni sakti", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Timur", "lokasi": "Jl. Sultan Iskandar Muda, Kec. Idi Rayeuk, Kab. Aceh Timur"}, {"id_destinasi": 92, "nama_destinasi": "wisata Air Panas Terujak", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Timur", "lokasi": "Desa Terujak, Kec. Serbajadi, Kab. Aceh Timur"}, {"id_destinasi": 93, "nama_destinasi": "Pantai Pelangi", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Timur", "lokasi": "Gampong Matang Rayeuk, Kec. Idi Timur, Kab. Aceh Timur"}, {"id_destinasi": 94, "nama_destinasi": "Mesjid Agung Darul Salihin", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Timur", "lokasi": "Kec. Idi Rayeuk, Kab. Aceh Timur"}, {"id_destinasi": 95, "nama_destinasi": "AIR TERJUN MENGAYA", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tengah", "lokasi": "Desa Mengaya, Kec. Bintang, Kab. Aceh Tengah"}, {"id_destinasi": 96, "nama_destinasi": "Arung Jeram Lukub Badak", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tengah", "lokasi": "Jl. Takengon–Angkup, Desa Lukup Badak, Kec. Pegasing, Kab. Aceh Tengah"}, {"id_destinasi": 97, "nama_destinasi": "DERMAGA LUKUP PENALAM", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Tengah", "lokasi": "Kawasan Dedalu, Kec. Lut Tawar, Kab. Aceh Tengah"}, {"id_destinasi": 98, "nama_destinasi": "LANCUK LEWENG", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tengah", "lokasi": "Kampung Asir-Asir, Kec. Lut Tawar, Kab. Aceh Tengah"}, {"id_destinasi": 99, "nama_destinasi": "MUSEUM NEGERI GAYO", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Tengah", "lokasi": "Kemili / Kemili Baru, Kec. Bebesen, Kab. Aceh Tengah"}, {"id_destinasi": 100, "nama_destinasi": "WISATA BATU SUSUN", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tengah", "lokasi": "Kampung Tensaren, Kec. Bebesen, Kab. Aceh Tengah"}, {"id_destinasi": 101, "nama_destinasi": "GOA PUTRI PUKES", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Tengah", "lokasi": "Kampung Mendale, Kec. Kebayakan, Kab. Aceh Tengah"}, {"id_destinasi": 102, "nama_destinasi": "LUNGUNDI PARK", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Tengah", "lokasi": "Jl. Lintang / Jl. Sengeda, Lintang Mampak, Kab. Aceh Tengah"}, {"id_destinasi": 103, "nama_destinasi": "ANAK MAS RIVER PARADISE", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Tengah", "lokasi": "Kampung Jurusen, Kec. Pegasing, Kab. Aceh Tengah"}, {"id_destinasi": 104, "nama_destinasi": "PANTE GEMASIH", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Tengah", "lokasi": "Kec. Kebayakan, Kab. Aceh Tengah"}, {"id_destinasi": 105, "nama_destinasi": "LOYANG DATU", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Tengah", "lokasi": "Desa Isaq, Kec. Linge, Kab. Aceh Tengah"}, {"id_destinasi": 106, "nama_destinasi": "MASJID AGUNG RUHAMA", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Tengah", "lokasi": "Jl. Lebe Kader No. 2, Takengon Barat, Kec. Lut Tawar, Kab. Aceh Tengah"}, {"id_destinasi": 107, "nama_destinasi": "TAMBATAN PERAHU LOT KALA", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Tengah", "lokasi": "Desa Lot Kala, Kec. Kebayakan, Kab. Aceh Tengah"}, {"id_destinasi": 108, "nama_destinasi": "Kolam Renang Elang Sakti", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Barat", "lokasi": "Gampong Ujong Tanoh Darat, Kec. Meureubo, Kab. Aceh Barat"}, {"id_destinasi": 109, "nama_destinasi": "Taman Pantai Kasih", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Barat", "lokasi": "Kec. Johan Pahlawan (Meulaboh), Kab. Aceh Barat"}, {"id_destinasi": 110, "nama_destinasi": "Water Boom Peunaga Pasi", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Barat", "lokasi": "Gampong Peunaga Pasi, Kec. Meureubo, Kab. Aceh Barat"}, {"id_destinasi": 111, "nama_destinasi": "wisata tugu Teuku umar", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Barat", "lokasi": "Gampong Ujong Kalak, Kec. Johan Pahlawan, Meulaboh, Kab. Aceh Barat"}, {"id_destinasi": 112, "nama_destinasi": "Wisata Pantai Geudebang", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Barat", "lokasi": "Gampong Suak Geudebang, Kec. Samatiga, Kab. Aceh Barat"}, {"id_destinasi": 113, "nama_destinasi": "wisata sejarah makam pocut baren", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Barat", "lokasi": "Kemukiman Tungkop, Kec. Sungai Mas, Kab. Aceh Barat"}, {"id_destinasi": 114, "nama_destinasi": "Wisata Adventure dan Air Terjun Pungki", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Barat", "lokasi": "Kec. Sungai Mas, Kab. Aceh Barat"}, {"id_destinasi": 115, "nama_destinasi": "Air Terjun Kuta Malaka", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Besar", "lokasi": "Gampong Luthu Dayah Krueng, Kec. Kuta Malaka, Kab. Aceh Besar"}, {"id_destinasi": 116, "nama_destinasi": "Air Terjun peucari", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Besar", "lokasi": "Gampong Bueng, Kec. Kota Jantho, Kab. Aceh Besar"}, {"id_destinasi": 117, "nama_destinasi": "Air terjun Peukan biluy", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Besar", "lokasi": "Desa Bilui / Lamsod, Kec. Darul Kamal, Kab. Aceh Besar"}, {"id_destinasi": 118, "nama_destinasi": "Bukit siron", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Besar", "lokasi": "Gampong Siron Krueng / Bak Sukon, Kec. Kuta Cot Glie, Kab. Aceh Besar"}, {"id_destinasi": 119, "nama_destinasi": "Air Terjun Suhom", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Besar", "lokasi": "Desa Krueng Kala, Kecamatan Lhoong, Kab. Aceh Besar"}, {"id_destinasi": 120, "nama_destinasi": "Cagar budaya Iskandar muda", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Besar", "lokasi": "Desa Beurandeh, Kec. Mesjid Raya, Kab. Aceh Besar"}, {"id_destinasi": 121, "nama_destinasi": "Waduk Brayen", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Besar", "lokasi": "Kec. Leupung, Kab. Aceh Besar"}, {"id_destinasi": 122, "nama_destinasi": "Pantai Pulau kapuk", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Besar", "lokasi": "Desa Mon Ikeun, Kec. Lhoknga, Kab. Aceh Besar"}, {"id_destinasi": 123, "nama_destinasi": "Pantai Babah Kuala", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Besar", "lokasi": "Gampong Moen Ikuen (Dusun Rada), Kec. Lhoknga, Kab. Aceh Besar"}, {"id_destinasi": 124, "nama_destinasi": "Pantai Pasir Putih Lhok Mee", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Besar", "lokasi": "Desa Lamreh, Kec. Mesjid Raya, Kab. Aceh Besar"}, {"id_destinasi": 125, "nama_destinasi": "Puncak bukit Soeharto", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Besar", "lokasi": "Desa Lamreh, Kec. Mesjid Raya, Kab. Aceh Besar"}, {"id_destinasi": 126, "nama_destinasi": "Tebing pulod", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Besar", "lokasi": "Gampong Pulot, Kec. Leupung, Kab. Aceh Besar"}, {"id_destinasi": 127, "nama_destinasi": "Air Terjun pudeng", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Besar", "lokasi": "Desa Pudeng (Kaki Bukit Glee Bruek), Kec. Lhoong, Kab. Aceh Besar"}, {"id_destinasi": 128, "nama_destinasi": "Taman wisata burung dara", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Aceh Besar", "lokasi": "Desa Reukih Dayah, Kec. Indrapuri, Kab. Aceh Besar"}, {"id_destinasi": 129, "nama_destinasi": "Objek wisata Indrapatra", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Besar", "lokasi": "Desa Ladong, Kec. Masjid Raya, dekat Pantai Ujong Batee, Jalan Krueng Jaya"}, {"id_destinasi": 130, "nama_destinasi": "Beungga Geothermal Hot Pool, Tangse", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Pidie", "lokasi": "Kemukiman/Kawasan Beungga, Kec. Tangse, Kab. Pidie"}, {"id_destinasi": 131, "nama_destinasi": "Pantai Mantak Tari", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Pidie", "lokasi": "Kec. Simpang Tiga, Kab. Pidie"}, {"id_destinasi": 132, "nama_destinasi": "Batee Iliek", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Bireuen", "lokasi": "Gampong Batee Iliek, Kec. Samalanga, Kab. Bireuen"}, {"id_destinasi": 133, "nama_destinasi": "pantai Lipah Rayeuk", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Bireuen", "lokasi": "Desa Lipah Rayeuk, Kec. Jeumpa, Kab. Bireuen"}, {"id_destinasi": 134, "nama_destinasi": "Waterboom Halimon Dua", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Bireuen", "lokasi": "Paloh Seulimeng, Kec. Jeumpa, Kab. Bireuen"}, {"id_destinasi": 135, "nama_destinasi": "Waduk Bate kureng", "jenis_wisata": "Wisata Buatan", "kabupaten_kota": "Bireuen", "lokasi": "Kawasan Bendungan Neulob / Batee Kureng, Kec. Peulimbang / Peudada, Kab. Bireuen"}, {"id_destinasi": 136, "nama_destinasi": "Makam Tgk Chik Awe Geutah", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Bireuen", "lokasi": "Desa Awe Geutah, Kec. Peusangan Siblah Krueng, Kab. Bireuen"}, {"id_destinasi": 137, "nama_destinasi": "Air Terjun 7 Bidadari", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Utara", "lokasi": "Desa Pulo Meuria, Kec. Geureudong Pase, Kab. Aceh Utara"}, {"id_destinasi": 138, "nama_destinasi": "Krueng Sawang", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Utara", "lokasi": "Kec. Sawang (Sawang Kuta Batee / Babah Krueng), Kab. Aceh Utara"}, {"id_destinasi": 139, "nama_destinasi": "Museum Islam Samudera Pasai", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Utara", "lokasi": "Desa Beuringin, Kec. Samudera, Kab. Aceh Utara"}, {"id_destinasi": 140, "nama_destinasi": "Pemandian krueng lhok jok", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Utara", "lokasi": "Kec. Sawang, Kab. Aceh Utara"}, {"id_destinasi": 141, "nama_destinasi": "Taman Makam Pahlawan Cut Meutia", "jenis_wisata": "Wisata Budaya", "kabupaten_kota": "Aceh Utara", "lokasi": "Kawasan hulu sungai/hutan Kec. Pirak Timur, Kab. Aceh Utara"}, {"id_destinasi": 142, "nama_destinasi": "air terjun blang kolam", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Utara", "lokasi": "Desa Panton Rayeuk Satu / Sidomulyo, Kec. Kuta Makmur, Kab. Aceh Utara"}, {"id_destinasi": 143, "nama_destinasi": "Wisata Gunung Salak", "jenis_wisata": "Wisata Alam", "kabupaten_kota": "Aceh Utara", "lokasi": "Km 31, Kec. Nisam Antara, Kab. Aceh Utara"}];
+
+const KOLOM_NAMA = "nama_destinasi";
+const KOLOM_KATEGORI = "jenis_wisata";
+const KOLOM_KABUPATEN = "kabupaten_kota";
+
+const FITUR = {
+    1: "Tampilkan semua destinasi wisata",
+    2: "Cari berdasarkan jenis wisata",
+    3: "Cari berdasarkan kabupaten/kota",
+    4: "Cari berdasarkan jenis wisata dan kabupaten/kota",
+    5: "Cari berdasarkan kata kunci nama destinasi"
+};
+
+const app = document.getElementById("app");
+
+function teks(nilai) {
+    return String(nilai ?? "").trim().toLowerCase();
+}
+
+function aman(s) {
+    return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+// ===== LINEAR SEARCH: satu fungsi untuk semua fitur =====
+function linearSearch(data, cocok) {
+    const hasil = [];
+    let iterasi = 0;
+    const mulai = performance.now();
+    for (let i = 0; i < data.length; i++) {
+        iterasi++;
+        if (cocok(data[i])) {
+            hasil.push(data[i]);
+        }
+    }
+    const waktu = performance.now() - mulai;
+    return { hasil, iterasi, waktu };
+}
+
+function nilaiUnik(kolom) {
+    return [...new Set(DATA.map(b => String(b[kolom]).trim()))].sort();
+}
+
+function lompat(id) {
+    if (!document.getElementById(id)) tampilMenu();
+    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+}
+
+// ===== 1. MENU / BERANDA =====
+function tampilMenu(pesan) {
+    const populer = [
+        ["Pantai Iboih", "Kota Sabang", "iboih", "biru"],
+        ["Masjid Raya Baiturrahman", "Kota Banda Aceh", "baiturrahman", "emas"],
+        ["Museum Tsunami", "Kota Banda Aceh", "museum tsunami", "abu"],
+        ["Pantai Pasir Putih Lhok Mee", "Aceh Besar", "lhok mee", "toska"],
+        ["Taman Nasional Gunung Leuser", "Gayo Lues", "leuser", "hijau"]
+    ];
+    const kategori = [["⛰️", "Wisata Alam"], ["🕌", "Wisata Budaya"], ["🎡", "Wisata Buatan"]];
+
+    app.innerHTML = `
+    <header class="hero">
+        <div class="hero-teks">
+            <p class="hero-kecil">DESTINASI TERBAIK DI ACEH</p>
+            <h1>Jelajahi Keindahan<br><span>Setiap Wilayah</span></h1>
+            <p>Temukan ${DATA.length} destinasi wisata menarik dari seluruh kabupaten/kota di Aceh, mulai dari alam, budaya hingga wisata buatan.</p>
+            <form class="hero-cari" onsubmit="cari(5, {kata_kunci: this.kata_kunci.value}); return false;">
+                <span>🔍</span>
+                <input type="text" name="kata_kunci" placeholder='Cari destinasi, misalnya "pantai" ...' required>
+                <button type="submit">Cari →</button>
+            </form>
+        </div>
+        <div class="hero-label">📍 <b>Aceh</b><small>Serambi Mekkah</small></div>
+    </header>
+
+    <main class="isi">
+        ${pesan ? `<div class="alert">${aman(pesan)}</div>` : ""}
+
+        <section id="populer">
+            <div class="judul-bagian"><h2>Destinasi Populer</h2></div>
+            <div class="populer">
+                ${populer.map(([nama, daerah, kunci, warna]) => `
+                <div class="kartu-populer ${warna}">
+                    <button type="button" onclick="cari(5, {kata_kunci: '${kunci}'})">
+                        <span class="nama">📍 ${nama}</span>
+                        <span class="daerah">${daerah}</span>
+                        <span class="panah">→</span>
+                    </button>
+                </div>`).join("")}
+            </div>
+        </section>
+
+        <section id="kategori" class="baris-kategori">
+            <div>
+                <div class="judul-bagian"><h2>Kategori Destinasi</h2></div>
+                <div class="kategori">
+                    ${kategori.map(([ikon, jenis]) => `
+                    <button type="button" class="kartu-kategori" onclick="cari(2, {kategori: '${jenis}'})">
+                        <span class="ikon">${ikon}</span>${jenis}
+                    </button>`).join("")}
+                </div>
+            </div>
+            <div class="banner">
+                <h3>Rencanakan Perjalananmu Sekarang Juga!</h3>
+                <p>Pilih salah satu menu pencarian di bawah untuk menemukan destinasi impianmu.</p>
+                <a href="#" class="btn-putih" onclick="lompat('menu'); return false;">Mulai Jelajah →</a>
+                <span class="banner-ikon">✈️</span>
+            </div>
+        </section>
+
+        <section id="menu" class="kotak">
+            <div class="judul-bagian"><h2>Menu Pencarian</h2></div>
+            <ol class="daftar-menu">
+                ${Object.entries(FITUR).map(([no, t]) => `<li><span>${no}</span>${t}</li>`).join("")}
+            </ol>
+            <form class="form-pilih" onsubmit="pilih(this.pilihan.value); return false;">
+                <label>Masukkan pilihan (1-5):</label>
+                <input type="text" name="pilihan" autocomplete="off">
+                <button type="submit">Pilih →</button>
+            </form>
+        </section>
+    </main>`;
+    window.scrollTo(0, 0);
+    if (pesan) lompat("menu");
+}
+
+// ===== VALIDASI PILIHAN =====
+function pilih(pilihan) {
+    pilihan = String(pilihan).trim();
+    if (!["1", "2", "3", "4", "5"].includes(pilihan)) {
+        tampilMenu("Pilihan tidak valid. Masukkan angka 1 sampai 5.");
+        return;
+    }
+    const no = Number(pilihan);
+    if (no === 1) cari(1, {});
+    else tampilForm(no);
+}
+
+// ===== 2. FORM INPUT (fitur 2-5) =====
+function tampilForm(no, pesan) {
+    const opsi = kolom => nilaiUnik(kolom).map(k => `<option value="${aman(k)}">${aman(k)}</option>`).join("");
+    app.innerHTML = `
+    <main class="isi isi-halaman">
+        ${pesan ? `<div class="alert">${aman(pesan)}</div>` : ""}
+        <section class="kotak">
+            <div class="judul-bagian"><h2>${FITUR[no]}</h2></div>
+            <form class="form-cari" id="formCari">
+                ${[2, 4].includes(no) ? `<label>Jenis wisata</label><select name="kategori">${opsi(KOLOM_KATEGORI)}</select>` : ""}
+                ${[3, 4].includes(no) ? `<label>Kabupaten/Kota</label><select name="kabupaten">${opsi(KOLOM_KABUPATEN)}</select>` : ""}
+                ${no === 5 ? `<label>Kata kunci</label><input type="text" name="kata_kunci" placeholder="contoh: pantai">` : ""}
+                <div class="tombol">
+                    <button type="submit">Cari →</button>
+                    <a href="#" class="btn-garis" onclick="tampilMenu(); return false;">Batal</a>
+                </div>
+            </form>
+        </section>
+    </main>`;
+    document.getElementById("formCari").onsubmit = function (e) {
+        e.preventDefault();
+        cari(no, {
+            kategori: this.kategori ? this.kategori.value : "",
+            kabupaten: this.kabupaten ? this.kabupaten.value : "",
+            kata_kunci: this.kata_kunci ? this.kata_kunci.value : ""
+        });
+    };
+    window.scrollTo(0, 0);
+}
+
+// ===== PROSES PENCARIAN =====
+function cari(no, input) {
+    const kategori = input.kategori || "";
+    const kabupaten = input.kabupaten || "";
+    const kataKunci = input.kata_kunci || "";
+    let cocok, keterangan;
+
+    if (no === 1) {
+        cocok = () => true;
+        keterangan = "Semua data";
+    } else if (no === 2) {
+        cocok = b => teks(b[KOLOM_KATEGORI]) === teks(kategori);
+        keterangan = "Jenis wisata: " + kategori;
+    } else if (no === 3) {
+        cocok = b => teks(b[KOLOM_KABUPATEN]) === teks(kabupaten);
+        keterangan = "Kabupaten/Kota: " + kabupaten;
+    } else if (no === 4) {
+        cocok = b => teks(b[KOLOM_KATEGORI]) === teks(kategori) && teks(b[KOLOM_KABUPATEN]) === teks(kabupaten);
+        keterangan = "Jenis wisata: " + kategori + ", Kabupaten/Kota: " + kabupaten;
+    } else {
+        if (!teks(kataKunci)) { tampilForm(5, "Kata kunci tidak boleh kosong."); return; }
+        cocok = b => teks(b[KOLOM_NAMA]).includes(teks(kataKunci));
+        keterangan = "Kata kunci: " + kataKunci;
+    }
+
+    const { hasil, iterasi, waktu } = linearSearch(DATA, cocok);
+    tampilHasil(no, hasil, iterasi, waktu, keterangan);
+}
+
+// ===== 3. HASIL =====
+function tampilHasil(no, hasil, iterasi, waktu, keterangan) {
+    const kolom = ["id_destinasi", "nama_destinasi", "jenis_wisata", "kabupaten_kota", "lokasi"];
+    const judulKolom = k => k.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    app.innerHTML = `
+    <main class="isi isi-halaman">
+        <section class="kotak">
+            <div class="judul-bagian"><h2>Hasil: ${FITUR[no]}</h2></div>
+            <p class="keterangan">${aman(keterangan)}</p>
+            <div class="statistik">
+                <div><b>${hasil.length}</b><span>Jumlah data</span></div>
+                <div><b>${iterasi}</b><span>Jumlah iterasi</span></div>
+                <div><b>${waktu > 0 ? waktu.toFixed(4) + " ms" : "&lt; 0.1 ms"}</b><span>Waktu pencarian</span></div>
+            </div>
+            ${hasil.length ? `
+            <div class="tabel-wrap">
+                <table>
+                    <tr><th>No</th>${kolom.map(k => `<th>${judulKolom(k)}</th>`).join("")}</tr>
+                    ${hasil.map((b, i) => `<tr><td>${i + 1}</td>${kolom.map(k => `<td>${aman(b[k])}</td>`).join("")}</tr>`).join("")}
+                </table>
+            </div>` : `<div class="alert">Data tidak ditemukan.</div>`}
+            <div class="konfirmasi">
+                <h3>Kembali ke halaman utama?</h3>
+                <a href="#" class="btn" onclick="tampilMenu(); return false;">Ya</a>
+                <a href="#" class="btn-garis" onclick="tampilSelesai(); return false;">Tidak</a>
+            </div>
+        </section>
+    </main>`;
+    window.scrollTo(0, 0);
+}
+
+// ===== 4. SELESAI =====
+function tampilSelesai() {
+    app.innerHTML = `
+    <main class="isi isi-halaman">
+        <section class="kotak selesai">
+            <div class="selesai-ikon">✅</div>
+            <h2>Selesai</h2>
+            <p>Terima kasih telah menggunakan DestinasiKu, program pencarian destinasi wisata Aceh.</p>
+            <a href="#" class="btn" onclick="tampilMenu(); return false;">Mulai Lagi</a>
+        </section>
+    </main>`;
+    window.scrollTo(0, 0);
+}
+
+tampilMenu();
+</script>
+</body>
+</html>
